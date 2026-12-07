@@ -139,8 +139,6 @@ Tagging a version (e.g. `v0.1.0`) triggers [`.github/workflows/release.yml`](.gi
 |---|---|---|
 | Linux `x64` | `x86_64-unknown-linux-gnu` | `pdfdiff-<tag>-linux-x64.tar.gz` |
 | Linux `arm64` | `aarch64-unknown-linux-gnu` | `pdfdiff-<tag>-linux-arm64.tar.gz` |
-| macOS `x64` | `x86_64-apple-darwin` | `pdfdiff-<tag>-macos-x64.tar.gz` |
-| macOS `arm64` | `aarch64-apple-darwin` | `pdfdiff-<tag>-macos-arm64.tar.gz` |
 | Windows `x64` | `x86_64-pc-windows-msvc` | `pdfdiff-<tag>-windows-x64.zip` |
 | Windows `arm64` | `aarch64-pc-windows-msvc` | `pdfdiff-<tag>-windows-arm64.zip` |
 
