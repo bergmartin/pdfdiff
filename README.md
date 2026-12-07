@@ -1,4 +1,4 @@
-# `pdf-diff-ci`
+# `pdfdiff`
 
 Fast, deterministic, CI/CD-ready dual-mode PDF comparison CLI written in Rust using **strictly permissively licensed open-source crates** (`MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `Zlib`, `Unlicense`, `0BSD`, `CC0-1.0` — **zero** AGPL/GPL/LGPL-only dependencies and zero commercial SDKs).
 
@@ -26,7 +26,7 @@ Fast, deterministic, CI/CD-ready dual-mode PDF comparison CLI written in Rust us
 ## CLI Usage
 
 ```bash
-pdf-diff-ci <baseline.pdf> <generated.pdf> [OPTIONS]
+pdfdiff <baseline.pdf> <generated.pdf> [OPTIONS]
 ```
 
 Common options:
@@ -123,10 +123,10 @@ Run an initial comparison with `--generate-rules <PATH>` to capture all detected
 
 ```bash
 # 1. Generate a starter rules file from the first comparison
-./target/release/pdf-diff-ci baseline.pdf generated.pdf --generate-rules rules.yaml
+./target/release/pdfdiff baseline.pdf generated.pdf --generate-rules rules.yaml
 
 # 2. Review/trim rules.yaml, then enforce it in CI
-./target/release/pdf-diff-ci baseline.pdf generated.pdf --rules rules.yaml
+./target/release/pdfdiff baseline.pdf generated.pdf --rules rules.yaml
 ```
 
 You can also combine `--rules existing.yaml --generate-rules updated.yaml` to preserve existing rules and append newly discovered diff zones.
@@ -137,12 +137,12 @@ Tagging a version (e.g. `v0.1.0`) triggers [`.github/workflows/release.yml`](.gi
 
 | Platform | Target Triple | Archive |
 |---|---|---|
-| Linux `x64` | `x86_64-unknown-linux-gnu` | `pdf-diff-ci-<tag>-linux-x64.tar.gz` |
-| Linux `arm64` | `aarch64-unknown-linux-gnu` | `pdf-diff-ci-<tag>-linux-arm64.tar.gz` |
-| macOS `x64` | `x86_64-apple-darwin` | `pdf-diff-ci-<tag>-macos-x64.tar.gz` |
-| macOS `arm64` | `aarch64-apple-darwin` | `pdf-diff-ci-<tag>-macos-arm64.tar.gz` |
-| Windows `x64` | `x86_64-pc-windows-msvc` | `pdf-diff-ci-<tag>-windows-x64.zip` |
-| Windows `arm64` | `aarch64-pc-windows-msvc` | `pdf-diff-ci-<tag>-windows-arm64.zip` |
+| Linux `x64` | `x86_64-unknown-linux-gnu` | `pdfdiff-<tag>-linux-x64.tar.gz` |
+| Linux `arm64` | `aarch64-unknown-linux-gnu` | `pdfdiff-<tag>-linux-arm64.tar.gz` |
+| macOS `x64` | `x86_64-apple-darwin` | `pdfdiff-<tag>-macos-x64.tar.gz` |
+| macOS `arm64` | `aarch64-apple-darwin` | `pdfdiff-<tag>-macos-arm64.tar.gz` |
+| Windows `x64` | `x86_64-pc-windows-msvc` | `pdfdiff-<tag>-windows-x64.zip` |
+| Windows `arm64` | `aarch64-pc-windows-msvc` | `pdfdiff-<tag>-windows-arm64.zip` |
 
 - **Publish a release**:
   ```bash
@@ -159,7 +159,7 @@ Requires **no** external native shared libraries or system packages:
 
 ```bash
 cargo build --release
-./target/release/pdf-diff-ci baseline.pdf generated.pdf --out-dir pdf-diff-out --mode auto --max-diff-ratio 0.001 --dpi 150 --jobs 4
+./target/release/pdfdiff baseline.pdf generated.pdf --out-dir pdf-diff-out --mode auto --max-diff-ratio 0.001 --dpi 150 --jobs 4
 ```
 
 ### 2. Optional Native PDFium Backend (`--backend pdfium`)
@@ -175,7 +175,7 @@ cargo build --release
 Google's upstream PDFium is permissively licensed (**BSD-3-Clause** / **Apache-2.0** for core components). When downloading prebuilt CI binaries (e.g., from [`bblanchon/pdfium-binaries`](https://github.com/bblanchon/pdfium-binaries)) or building PDFium from source:
 1. Prefer standard/minimal builds (`pdf_enable_v8 = false`, `pdf_enable_xfa = false`) — smaller binaries, faster startup, no V8 JIT overhead.
 2. Verify the accompanying `LICENSE` file in the binary archive contains permissive BSD/Apache/MIT terms and does **not** enable any copyleft third-party codec or font library overrides.
-3. Place `libpdfium.so` (Linux) or `pdfium.dll` (Windows) next to `pdf-diff-ci`, in system library paths, set `PDFIUM_LIB_PATH`, or pass `--pdfium-lib /path/to/libpdfium.so`.
+3. Place `libpdfium.so` (Linux) or `pdfium.dll` (Windows) next to `pdfdiff`, in system library paths, set `PDFIUM_LIB_PATH`, or pass `--pdfium-lib /path/to/libpdfium.so`.
 
 #### Example GitHub Actions Workflow (Linux / Windows)
 
@@ -186,14 +186,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
-      - name: Build pdf-diff-ci
+      - name: Build pdfdiff
         run: cargo build --release
       - name: Compare generated PDF against baseline
         id: pdf_diff
         shell: bash
         run: |
           set +e
-          ./target/release/pdf-diff-ci baseline.pdf generated.pdf \
+          ./target/release/pdfdiff baseline.pdf generated.pdf \
             --out-dir pdf-diff-out \
             --html-report \
             --mode auto \

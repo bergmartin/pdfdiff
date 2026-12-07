@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  BIN_NAME: pdf-diff-ci
+  BIN_NAME: pdfdiff
   CARGO_TERM_COLOR: always
   CARGO_PROFILE_RELEASE_STRIP: symbols
 
@@ -134,8 +134,8 @@ jobs:
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: pdf-diff-ci-${{ matrix.asset_arch }}
-          path: dist/pdf-diff-ci-*.${{ matrix.archive_ext }}
+          name: pdfdiff-${{ matrix.asset_arch }}
+          path: dist/pdfdiff-*.${{ matrix.archive_ext }}
           if-no-files-found: error
 
   release:

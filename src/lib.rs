@@ -29,7 +29,7 @@ use crate::text_diff::{
     select_page_mode, FontDiffConfig, RoutingConfig,
 };
 
-/// Full configuration for a `pdf-diff-ci` run.
+/// Full configuration for a `pdfdiff` run.
 #[derive(Debug, Clone)]
 pub struct Config {
     pub baseline: PathBuf,

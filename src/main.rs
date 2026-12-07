@@ -3,10 +3,10 @@ use std::process::ExitCode;
 
 use clap::{Parser, ValueEnum};
 
-use pdf_diff_ci::pdf_backend::BackendKind;
-use pdf_diff_ci::report::{format_ci_summary, DiffMode};
-use pdf_diff_ci::text_diff::{FontDiffConfig, RoutingConfig};
-use pdf_diff_ci::{run, Config};
+use pdfdiff::pdf_backend::BackendKind;
+use pdfdiff::report::{format_ci_summary, DiffMode};
+use pdfdiff::text_diff::{FontDiffConfig, RoutingConfig};
+use pdfdiff::{run, Config};
 
 #[derive(Debug, Clone, Copy, ValueEnum)]
 enum CliMode {
@@ -50,7 +50,7 @@ fn default_jobs() -> usize {
 
 #[derive(Debug, Parser)]
 #[command(
-    name = "pdf-diff-ci",
+    name = "pdfdiff",
     version,
     about = "Fast, deterministic, CI/CD-ready dual-mode PDF comparison CLI (permissive MIT/Apache-2.0 stack)"
 )]

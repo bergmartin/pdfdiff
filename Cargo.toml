@@ -1,16 +1,16 @@
 [package]
-name = "pdf-diff-ci"
+name = "pdfdiff"
 version = "0.1.0"
 edition = "2021"
 license = "MIT OR Apache-2.0"
 description = "Fast, deterministic, CI/CD-ready dual-mode PDF comparison CLI using permissively licensed libraries"
 
 [lib]
-name = "pdf_diff_ci"
+name = "pdfdiff"
 path = "src/lib.rs"
 
 [[bin]]
-name = "pdf-diff-ci"
+name = "pdfdiff"
 path = "src/main.rs"
 
 [dependencies]

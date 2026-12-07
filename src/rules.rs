@@ -1062,7 +1062,7 @@ pub fn serialize_rules(rules: &RulesConfig, format: RulesFormat) -> Result<Strin
             let body = serde_saphyr::to_string(&file_repr)
                 .map_err(|e| AppError::SerializationError(e.to_string()))?;
             let mut out = String::from(
-                "# Auto-generated starter exclusion rules from pdf-diff-ci\n\
+                "# Auto-generated starter exclusion rules from pdfdiff\n\
                  # Review and edit zones before committing to CI.\n",
             );
             out.push_str(&body);

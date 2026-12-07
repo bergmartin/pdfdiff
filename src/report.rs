@@ -498,7 +498,7 @@ pub fn format_ci_summary(report: &ComparisonReport) -> String {
     let status = report.result.as_upper_str();
     let mut out = String::new();
     out.push_str(&format!(
-        "pdf-diff-ci [{status}] baseline={} ({}p) vs generated={} ({}p)\n",
+        "pdfdiff [{status}] baseline={} ({}p) vs generated={} ({}p)\n",
         report.baseline_file,
         report.baseline_page_count,
         report.generated_file,
@@ -762,14 +762,14 @@ pub fn render_html_report(report: &ComparisonReport) -> String {
         html,
         r#"  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'; style-src 'sha256-{css_hash}';">"#
     );
-    let _ = writeln!(html, "  <title>pdf-diff-ci Report</title>");
+    let _ = writeln!(html, "  <title>pdfdiff Report</title>");
     let _ = writeln!(html, "  <style>{REPORT_CSS}</style>");
     let _ = writeln!(html, "</head>");
     let _ = writeln!(html, "<body>");
     let _ = writeln!(html, r#"<div class="container">"#);
 
     let _ = writeln!(html, r#"  <div class="header">"#);
-    let _ = writeln!(html, "    <h1>pdf-diff-ci Comparison Report</h1>");
+    let _ = writeln!(html, "    <h1>pdfdiff Comparison Report</h1>");
     let _ = writeln!(html, "    <div>{overall_badge}</div>");
     let _ = writeln!(html, "  </div>");
 

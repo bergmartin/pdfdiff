@@ -1,6 +1,6 @@
-# AGENTS.md — `pdf-diff-ci` Engineering & PDF Internals Guide
+# AGENTS.md — `pdfdiff` Engineering & PDF Internals Guide
 
-This repository implements `pdf-diff-ci`, a fast, deterministic, CI/CD-ready dual-mode PDF comparison CLI and library (`pdf_diff_ci`) written in Rust. All contributors and coding agents must follow the standards below.
+This repository implements `pdfdiff`, a fast, deterministic, CI/CD-ready dual-mode PDF comparison CLI and library (`pdfdiff`) written in Rust. All contributors and coding agents must follow the standards below.
 
 ---
 

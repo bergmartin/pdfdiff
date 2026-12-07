@@ -4,13 +4,11 @@ use std::fs;
 use std::process::Command;
 
 use common::{fill_rgb_rect, white_rgb, write_fixture_pdf, FixturePage, StyledSpan};
-use pdf_diff_ci::report::{
-    ComparisonReport, ComparisonResult, PageDiffMode, PageStatus, WordDiffOp,
-};
+use pdfdiff::report::{ComparisonReport, ComparisonResult, PageDiffMode, PageStatus, WordDiffOp};
 use tempfile::tempdir;
 
 fn bin_path() -> &'static str {
-    env!("CARGO_BIN_EXE_pdf-diff-ci")
+    env!("CARGO_BIN_EXE_pdfdiff")
 }
 
 fn rich_text_lines(prefix: &str) -> Vec<String> {
